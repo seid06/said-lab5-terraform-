@@ -61,3 +61,11 @@ resource "aws_security_group" "main" {
     Owner = var.owner
   }
 }
+
+  ingress {
+    description = "HTTPS yalniz VPC daxilinden"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = [var.vpc_cidr]
+  }
